@@ -1,29 +1,37 @@
 #include <iostream>
-#include <string>
-#include <algorithm>
+#include <vector>
+
 using namespace std;
 
 int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
 
     int N;
     cin >> N;
-
-    int count[10] = {0, };
-    string n = to_string(N);
-
-    for (int i = 0; i < n.length(); i++){
-        count[n[i] - '0']++;
+    vector<int> count(10,0);
+    while (N > 0){
+        count[N % 10]++;
+        N /= 10;
     }
-    int six_nine_sum = count[6] + count[9];
-    count[6] = (six_nine_sum + 1) / 2;
-    count[9] = 0;
-
-    int answer = 0;
     for (int i = 0; i < 10; i++){
-        if (count[i] > answer){
-            answer = count[i];
+        if (count[6] + count[9] > 0){
+            int sum = count[6] + count[9];
+            if (sum % 2 == 0){
+                count[6] = sum / 2;
+                count[9] = sum / 2;
+            }else{
+                count[6] = sum / 2 + 1;
+                count[9] = sum / 2 + 1;
+            }
         }
     }
-    cout << answer << endl;
+    int max_count = 0;
+    for (int i = 0; i < 10; i++){
+        if (max_count < count[i]){
+            max_count = count[i];
+        }
+    }
+    cout << max_count << endl;
     return 0;
 }
