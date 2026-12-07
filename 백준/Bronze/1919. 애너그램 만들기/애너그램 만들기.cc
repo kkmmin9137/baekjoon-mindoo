@@ -1,39 +1,32 @@
 #include <iostream>
-#include <string>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
 int main(){
-    ios::sync_with_stdio(0);
-    cin.tie(0);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
     string s1, s2;
     cin >> s1 >> s2;
-
-    int count1[26] = {0, };
-    int count2[26] = {0, };
-
-    for (int i = 0; i < s1.length(); i++){
-        count1[s1[i] - 'a']++;
-    }
-
-    for (int j = 0; j < s2.length(); j++){
-        count2[s2[j] - 'a']++;
-    }
-
+     
+    int count[26] = {0, };
     int answer = 0;
+    for (int i = 0; i < s1.size(); i++){
+        count[s1[i] - 'a']++;
+    }
+    for (int i = 0; i < s2.size(); i++){
+        count[s2[i] - 'a']--;
+    }
 
-    for (int k = 0; k < 26; k++){
-        if (count1[k] > count2[k]){
-            answer += count1[k] - count2[k];
-        }
-        else{
-            answer += count2[k] - count1[k];
+    for (int i = 0; i < 26; i++){
+        if (abs(count[i]) != 0){
+            answer += abs(count[i]);
         }
     }
-    cout << answer << endl;
 
+    cout << answer << "\n";
 
     return 0;
 }
