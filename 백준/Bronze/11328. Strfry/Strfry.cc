@@ -1,41 +1,35 @@
 #include <iostream>
-#include <string>
 #include <vector>
-
-
+#include <string>
 using namespace std;
 
 int main(){
-    ios::sync_with_stdio(0);
-    cin.tie(0);
-
-    int p;
-    cin >> p;
-    for (int i = 0; i < p; i++){
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+    int N;
+    cin >> N;
+    for (int i = 0; i < N; i++){
         string s1, s2;
         cin >> s1 >> s2;
 
-        int count[26] = {0,};
+        int count[26] = {0, };
         bool isPossible = true;
-
-        for (int j = 0; j < s1.length(); j++){
-            count[s1[j] - 'a']++;
-
+        for (int i = 0; i < s1.size(); i++){
+            count[s1[i] - 'a']++;
         }
-
-        for (int k = 0; k < s2.length(); k++){
-            count[s2[k] - 'a']--;
+        for (int i = 0; i < s2.size(); i++){
+            count[s2[i] - 'a']--;
         }
-
-        for (int l = 0; l < 26; l++){
-            if (count[l] != 0){
+        for (int i = 0; i < 26; i++){
+            if (count[i] != 0){
                 isPossible = false;
                 break;
             }
         }
-        if (isPossible) cout << "Possible" << endl;
-        else cout << "Impossible" << endl;
+        if (isPossible) cout << "Possible" << "\n";
+        else cout << "Impossible" << "\n";
     }
+
 
     return 0;
 }
